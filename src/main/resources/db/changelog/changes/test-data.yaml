@@ -1,0 +1,245 @@
+databaseChangeLog:
+  - changeSet:
+      id: test-data
+      author: daryabobrik
+      changes:
+        - delete:
+            tableName: payments
+        - delete:
+            tableName: lessons
+        - delete:
+            tableName: group_students
+        - delete:
+            tableName: students
+        - delete:
+            tableName: parents
+        - delete:
+            tableName: groups
+        - delete:
+            tableName: courses
+        - delete:
+            tableName: teachers
+        - delete:
+            tableName: users
+
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: email, value: 'manager@school.com'}
+              - column: {name: password, value: '$2a$10$password'}
+              - column: {name: role, value: 'MANAGER'}
+              - column: {name: active, value: true}
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: email, value: 'teacher.anna@school.com'}
+              - column: {name: password, value: '$2a$10$password'}
+              - column: {name: role, value: 'TEACHER'}
+              - column: {name: active, value: true}
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: email, value: 'teacher.john@school.com'}
+              - column: {name: password, value: '$2a$10$password'}
+              - column: {name: role, value: 'TEACHER'}
+              - column: {name: active, value: true}
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: email, value: 'teacher.maria@school.com'}
+              - column: {name: password, value: '$2a$10$password'}
+              - column: {name: role, value: 'TEACHER'}
+              - column: {name: active, value: true}
+
+        - insert:
+            tableName: teachers
+            columns:
+              - column: {name: first_name, value: 'Анна'}
+              - column: {name: last_name, value: 'Петрова'}
+              - column: {name: email, value: 'teacher.anna@school.com'}
+              - column: {name: phone, value: '+79161234567'}
+              - column: {name: language, value: 'ENGLISH'}
+              - column: {name: hourly_rate, value: 1500.00}
+              - column: {name: active, value: true}
+        - insert:
+            tableName: teachers
+            columns:
+              - column: {name: first_name, value: 'Джон'}
+              - column: {name: last_name, value: 'Смит'}
+              - column: {name: email, value: 'teacher.john@school.com'}
+              - column: {name: phone, value: '+79161234568'}
+              - column: {name: language, value: 'SPANISH'}
+              - column: {name: hourly_rate, value: 1400.00}
+              - column: {name: active, value: true}
+        - insert:
+            tableName: teachers
+            columns:
+              - column: {name: first_name, value: 'Мария'}
+              - column: {name: last_name, value: 'Гарсия'}
+              - column: {name: email, value: 'teacher.maria@school.com'}
+              - column: {name: phone, value: '+79161234569'}
+              - column: {name: language, value: 'FRENCH'}
+              - column: {name: hourly_rate, value: 1600.00}
+              - column: {name: active, value: true}
+
+        - insert:
+            tableName: courses
+            columns:
+              - column: {name: name, value: 'Английский для начинающих'}
+              - column: {name: level, value: 'BEGINNER'}
+              - column: {name: description, value: 'Курс для начинающих изучать английский язык'}
+              - column: {name: price_per_month, value: 5000.00}
+              - column: {name: active, value: true}
+        - insert:
+            tableName: courses
+            columns:
+              - column: {name: name, value: 'Испанский разговорный'}
+              - column: {name: level, value: 'INTERMEDIATE'}
+              - column: {name: description, value: 'Разговорный испанский для среднего уровня'}
+              - column: {name: price_per_month, value: 6000.00}
+              - column: {name: active, value: true}
+
+        - insert:
+            tableName: groups
+            columns:
+              - column: {name: name, value: 'Английский A1'}
+              - column: {name: language, value: 'ENGLISH'}
+              - column: {name: teacher_id, value: 1}
+              - column: {name: course_id, value: 1}
+              - column: {name: active, value: true}
+        - insert:
+            tableName: groups
+            columns:
+              - column: {name: name, value: 'Испанский B1'}
+              - column: {name: language, value: 'SPANISH'}
+              - column: {name: teacher_id, value: 2}
+              - column: {name: course_id, value: 2}
+              - column: {name: active, value: true}
+
+        - insert:
+            tableName: parents
+            columns:
+              - column: {name: first_name, value: 'Ольга'}
+              - column: {name: last_name, value: 'Сидорова'}
+              - column: {name: email, value: 'olga.sidorova@mail.com'}
+              - column: {name: phone, value: '+79161234570'}
+        - insert:
+            tableName: parents
+            columns:
+              - column: {name: first_name, value: 'Иван'}
+              - column: {name: last_name, value: 'Козлов'}
+              - column: {name: email, value: 'ivan.kozlov@mail.com'}
+              - column: {name: phone, value: '+79161234571'}
+
+
+        - insert:
+            tableName: students
+            columns:
+              - column: {name: first_name, value: 'Мария'}
+              - column: {name: last_name, value: 'Сидорова'}
+              - column: {name: birth_date, value: '2010-05-15'}
+              - column: {name: email, value: 'maria.sidorova@mail.com'}
+              - column: {name: phone, value: '+79161234572'}
+              - column: {name: is_child, value: true}
+              - column: {name: active, value: true}
+              - column: {name: parent_id, value: 1}
+        - insert:
+            tableName: students
+            columns:
+              - column: {name: first_name, value: 'Алексей'}
+              - column: {name: last_name, value: 'Сидоров'}
+              - column: {name: birth_date, value: '2011-08-20'}
+              - column: {name: email, value: 'alexey.sidorov@mail.com'}
+              - column: {name: phone, value: '+79161234573'}
+              - column: {name: is_child, value: true}
+              - column: {name: active, value: true}
+              - column: {name: parent_id, value: 1}
+        - insert:
+            tableName: students
+            columns:
+              - column: {name: first_name, value: 'Елена'}
+              - column: {name: last_name, value: 'Козлова'}
+              - column: {name: birth_date, value: '2009-03-10'}
+              - column: {name: email, value: 'elena.kozlova@mail.com'}
+              - column: {name: phone, value: '+79161234574'}
+              - column: {name: is_child, value: true}
+              - column: {name: active, value: true}
+              - column: {name: parent_id, value: 2}
+
+
+        - insert:
+            tableName: group_students
+            columns:
+              - column: {name: group_id, value: 1}
+              - column: {name: student_id, value: 1}
+        - insert:
+            tableName: group_students
+            columns:
+              - column: {name: group_id, value: 1}
+              - column: {name: student_id, value: 2}
+        - insert:
+            tableName: group_students
+            columns:
+              - column: {name: group_id, value: 2}
+              - column: {name: student_id, value: 3}
+
+
+        - insert:
+            tableName: lessons
+            columns:
+              - column: {name: group_id, value: 1}
+              - column: {name: lesson_date, value: '2024-01-15'}
+              - column: {name: lesson_time, value: '10:00:00'}
+              - column: {name: duration_minutes, value: 60}
+              - column: {name: status, value: 'PLANNED'}
+        - insert:
+            tableName: lessons
+            columns:
+              - column: {name: group_id, value: 1}
+              - column: {name: lesson_date, value: '2024-01-17'}
+              - column: {name: lesson_time, value: '10:00:00'}
+              - column: {name: duration_minutes, value: 60}
+              - column: {name: status, value: 'PLANNED'}
+        - insert:
+            tableName: lessons
+            columns:
+              - column: {name: group_id, value: 2}
+              - column: {name: lesson_date, value: '2024-01-16'}
+              - column: {name: lesson_time, value: '14:00:00'}
+              - column: {name: duration_minutes, value: 90}
+              - column: {name: status, value: 'PLANNED'}
+
+
+        - insert:
+            tableName: payments
+            columns:
+              - column: {name: amount, value: 5000.00}
+              - column: {name: payment_date, value: '2024-01-10 12:00:00'}
+              - column: {name: payment_type, value: 'CARD'}
+              - column: {name: status, value: 'COMPLETED'}
+              - column: {name: description, value: 'Оплата за январь'}
+              - column: {name: student_id, value: 1}
+              - column: {name: group_id, value: 1}
+              - column: {name: period, value: '2024-01'}
+        - insert:
+            tableName: payments
+            columns:
+              - column: {name: amount, value: 5000.00}
+              - column: {name: payment_date, value: '2024-01-11 14:30:00'}
+              - column: {name: payment_type, value: 'CASH'}
+              - column: {name: status, value: 'COMPLETED'}
+              - column: {name: description, value: 'Оплата за январь'}
+              - column: {name: student_id, value: 2}
+              - column: {name: group_id, value: 1}
+              - column: {name: period, value: '2024-01'}
+        - insert:
+            tableName: payments
+            columns:
+              - column: {name: amount, value: 6000.00}
+              - column: {name: payment_date, value: '2024-01-12 16:20:00'}
+              - column: {name: payment_type, value: 'CARD'}
+              - column: {name: status, value: 'COMPLETED'}
+              - column: {name: description, value: 'Оплата за январь'}
+              - column: {name: student_id, value: 3}
+              - column: {name: group_id, value: 2}
+              - column: {name: period, value: '2024-01'}

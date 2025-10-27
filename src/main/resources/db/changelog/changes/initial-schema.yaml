@@ -1,0 +1,378 @@
+databaseChangeLog:
+  - changeSet:
+      id: initial-schema
+      author: daryabobrik
+      changes:
+        - createTable:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  type: bigserial
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: email
+                  type: varchar(255)
+                  constraints:
+                    unique: true
+                    nullable: false
+              - column:
+                  name: password
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: role
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: active
+                  type: boolean
+                  defaultValue: true
+              - column:
+                  name: created_at
+                  type: timestamp
+                  defaultValueComputed: CURRENT_TIMESTAMP
+
+        - createTable:
+            tableName: teachers
+            columns:
+              - column:
+                  name: id
+                  type: bigserial
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: first_name
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: last_name
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: email
+                  type: varchar(255)
+              - column:
+                  name: phone
+                  type: varchar(20)
+              - column:
+                  name: language
+                  type: varchar(50)
+              - column:
+                  name: hourly_rate
+                  type: decimal(10,2)
+              - column:
+                  name: active
+                  type: boolean
+                  defaultValue: true
+
+        - createTable:
+            tableName: courses
+            columns:
+              - column:
+                  name: id
+                  type: bigserial
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: level
+                  type: varchar(50)
+              - column:
+                  name: description
+                  type: text
+              - column:
+                  name: price_per_month
+                  type: decimal(10,2)
+              - column:
+                  name: active
+                  type: boolean
+                  defaultValue: true
+
+        - createTable:
+            tableName: groups
+            columns:
+              - column:
+                  name: id
+                  type: bigserial
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: language
+                  type: varchar(50)
+              - column:
+                  name: teacher_id
+                  type: bigint
+              - column:
+                  name: course_id
+                  type: bigint
+              - column:
+                  name: active
+                  type: boolean
+                  defaultValue: true
+
+        - createTable:
+            tableName: parents
+            columns:
+              - column:
+                  name: id
+                  type: bigserial
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: first_name
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: last_name
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: email
+                  type: varchar(255)
+              - column:
+                  name: phone
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+
+        - createTable:
+            tableName: students
+            columns:
+              - column:
+                  name: id
+                  type: bigserial
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: first_name
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: last_name
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: birth_date
+                  type: date
+              - column:
+                  name: email
+                  type: varchar(255)
+              - column:
+                  name: phone
+                  type: varchar(20)
+              - column:
+                  name: is_child
+                  type: boolean
+                  defaultValue: false
+              - column:
+                  name: active
+                  type: boolean
+                  defaultValue: true
+              - column:
+                  name: parent_id
+                  type: bigint
+
+        - createTable:
+            tableName: group_students
+            columns:
+              - column:
+                  name: group_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: student_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+            constraints:
+              primaryKey:
+                columnNames: group_id, student_id
+
+        - createTable:
+            tableName: lessons
+            columns:
+              - column:
+                  name: id
+                  type: bigserial
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: group_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: lesson_date
+                  type: date
+              - column:
+                  name: lesson_time
+                  type: time
+              - column:
+                  name: duration_minutes
+                  type: integer
+                  defaultValue: 60
+              - column:
+                  name: status
+                  type: varchar(50)
+                  defaultValue: 'PLANNED'
+
+        - createTable:
+            tableName: payments
+            columns:
+              - column:
+                  name: id
+                  type: bigserial
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: amount
+                  type: decimal(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: payment_date
+                  type: timestamp
+              - column:
+                  name: payment_type
+                  type: varchar(50)
+              - column:
+                  name: status
+                  type: varchar(50)
+              - column:
+                  name: description
+                  type: text
+              - column:
+                  name: student_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: group_id
+                  type: bigint
+              - column:
+                  name: period
+                  type: varchar(7)
+                  constraints:
+                    nullable: false
+
+        - addForeignKeyConstraint:
+            baseTableName: groups
+            baseColumnNames: teacher_id
+            referencedTableName: teachers
+            referencedColumnNames: id
+            constraintName: fk_groups_teacher
+
+        - addForeignKeyConstraint:
+            baseTableName: groups
+            baseColumnNames: course_id
+            referencedTableName: courses
+            referencedColumnNames: id
+            constraintName: fk_groups_course
+
+        - addForeignKeyConstraint:
+            baseTableName: students
+            baseColumnNames: parent_id
+            referencedTableName: parents
+            referencedColumnNames: id
+            constraintName: fk_students_parent
+
+        - addForeignKeyConstraint:
+            baseTableName: group_students
+            baseColumnNames: group_id
+            referencedTableName: groups
+            referencedColumnNames: id
+            constraintName: fk_group_students_group
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableName: group_students
+            baseColumnNames: student_id
+            referencedTableName: students
+            referencedColumnNames: id
+            constraintName: fk_group_students_student
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableName: lessons
+            baseColumnNames: group_id
+            referencedTableName: groups
+            referencedColumnNames: id
+            constraintName: fk_lessons_group
+
+        - addForeignKeyConstraint:
+            baseTableName: payments
+            baseColumnNames: student_id
+            referencedTableName: students
+            referencedColumnNames: id
+            constraintName: fk_payments_student
+
+        - addForeignKeyConstraint:
+            baseTableName: payments
+            baseColumnNames: group_id
+            referencedTableName: groups
+            referencedColumnNames: id
+            constraintName: fk_payments_group
+
+        - createIndex:
+            tableName: users
+            indexName: idx_users_email
+            columns:
+              - column:
+                  name: email
+
+        - createIndex:
+            tableName: payments
+            indexName: idx_payments_period
+            columns:
+              - column:
+                  name: period
+
+        - createIndex:
+            tableName: payments
+            indexName: idx_payments_student
+            columns:
+              - column:
+                  name: student_id
+
+        - createIndex:
+            tableName: lessons
+            indexName: idx_lessons_date
+            columns:
+              - column:
+                  name: lesson_date
